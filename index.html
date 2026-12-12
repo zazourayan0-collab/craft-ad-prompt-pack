@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Craft Ad Prompt Pack</title>
+  <meta name="description" content="Turn a handmade item or craft pattern into story-first AI video ad prompts. Free, open source, runs in your browser.">
+  <link rel="stylesheet" href="src/style.css">
+</head>
+<body>
+  <header class="top">
+    <div class="wrap">
+      <h1>Craft Ad Prompt Pack</h1>
+      <p class="lede">Turn a handmade item or craft pattern into short, story-first video ads: image prompts, motion prompts, on-screen text and sound cues. Everything runs in your browser; nothing is sent anywhere.</p>
+      <nav class="tabs" role="tablist">
+        <button role="tab" class="tab is-on" data-tab="build" aria-selected="true">Build a pack</button>
+        <button role="tab" class="tab" data-tab="check" aria-selected="false">Check a prompt</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section id="tab-build" class="panel">
+      <form id="form" class="form" autocomplete="off">
+        <fieldset>
+          <legend>Your product</legend>
+          <label>Product name
+            <input name="product" placeholder="Winking Snowman Hat crochet pattern">
+          </label>
+          <label>Finished item (what appears in the video)
+            <input name="item" placeholder="snowman beanie" required>
+          </label>
+          <div class="row">
+            <label>Craft
+              <select name="craft">
+                <option value="crochet">Crochet</option>
+                <option value="knit">Knitting</option>
+                <option value="sew">Sewing</option>
+                <option value="other">Other handmade</option>
+              </select>
+            </label>
+            <label class="check-inline">
+              <input type="checkbox" name="isPattern" checked> I sell the pattern (PDF)
+            </label>
+          </div>
+          <label>Look: colours and details
+            <input name="look" placeholder="white chunky yarn, orange carrot nose, one winking eye, red pom-pom">
+          </label>
+        </fieldset>
+
+        <fieldset>
+          <legend>Real size <span class="hint">image models guess sizes badly</span></legend>
+          <label>Measured size
+            <input name="realSize" placeholder="about 22 cm wide, 20 cm tall, fits an adult head">
+          </label>
+          <label>Compared to something familiar
+            <input name="scaleRef" placeholder="as wide as two open hands side by side">
+          </label>
+          <label>How a hand holds it
+            <input name="holdPose" placeholder="both hands at the brim, fingers inside">
+          </label>
+        </fieldset>
+
+        <fieldset>
+          <legend>Ads</legend>
+          <label>Who it's for
+            <input name="audience" placeholder="beginner crocheters who make Christmas gifts">
+          </label>
+          <label>Call to action (end card)
+            <input name="cta" placeholder="Get the pattern. Link in bio.">
+          </label>
+          <div class="row">
+            <label>Tools
+              <select name="toolchain">
+                <option value="chatgpt-runway">ChatGPT images + Runway</option>
+                <option value="nano-omni">Google Flow: Nano Banana 2 + Omni Flash</option>
+                <option value="generic">Any image + video model</option>
+              </select>
+            </label>
+            <label>Clips per video
+              <select name="clipsPerVideo">
+                <option>3</option>
+                <option selected>4</option>
+                <option value="5">5 (adds an end card)</option>
+              </select>
+            </label>
+            <label>Seconds
+              <input name="seconds" type="number" min="6" max="60" value="15">
+            </label>
+          </div>
+          <label class="check-inline">
+            <input type="checkbox" name="noPeopleInStills"> No people in start frames (people enter in the video; fewer image refusals)
+          </label>
+        </fieldset>
+
+        <fieldset>
+          <legend>Story angles <span class="hint">one emotion each</span></legend>
+          <div id="angles" class="angles"></div>
+        </fieldset>
+
+        <div class="actions">
+          <button type="submit" class="primary">Build the pack</button>
+          <button type="button" id="fill-example" class="ghost">Fill an example</button>
+        </div>
+      </form>
+
+      <div id="out" class="out" aria-live="polite">
+        <div class="empty">
+          <p>Fill in your product and press <strong>Build the pack</strong>.</p>
+          <p>Each video is a tiny story (hook, tension, twist, payoff) built around one feeling, with your item's real size written into every prompt that shows it.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="tab-check" class="panel" hidden>
+      <div class="checker">
+        <label>Paste an image or video prompt
+          <textarea id="check-input" rows="7" placeholder="Slow zoom in on a crochet hat on a table."></textarea>
+        </label>
+        <div id="check-out" class="check-out" aria-live="polite"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="foot wrap">
+    <p>Open source under the MIT licence. Tool names are trademarks of their owners; this project is not affiliated with them.</p>
+  </footer>
+
+  <script src="src/pack.js"></script>
+  <script src="src/app.js"></script>
+</body>
+</html>

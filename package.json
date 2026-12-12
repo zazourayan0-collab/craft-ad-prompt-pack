@@ -1,0 +1,12 @@
+{
+  "name": "craft-ad-prompt-pack",
+  "version": "0.1.0",
+  "description": "Turn a handmade item or craft pattern into story-first AI video ad prompts.",
+  "license": "MIT",
+  "private": true,
+  "main": "src/pack.js",
+  "scripts": {
+    "test": "node --test"
+  },
+  "keywords": ["crochet", "knitting", "sewing", "etsy", "video-ads", "ai-prompts", "prompt-generator"]
+}
